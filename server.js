@@ -10,13 +10,12 @@ const portfolioGenerator = require('./services/portfolioGenerator');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// CORS configuration
+// CORS configuration - allow all origins for now (can restrict later)
 const corsOptions = {
-  origin: process.env.NODE_ENV === 'production'
-    ? process.env.ALLOWED_ORIGINS?.split(',') || []
-    : '*',
-  methods: ['GET', 'POST'],
+  origin: '*',  // Allow all origins (both localhost and production)
+  methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: false,
   maxAge: 86400 // 24 hours
 };
 
